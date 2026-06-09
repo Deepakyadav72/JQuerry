@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>hello</h1>
+    <input type="text" name="email"
+     id="inputValue" />
+    <h2></h2>
+</body>
+
+<script>
+    $(function(){
+        console.log('doc ready');
+        const text=$('h1').text();
+
+        $('input').keyup(function(){
+            let value=$(this).val();
+            $('h2').text(value);
+
+        });
+
+    });
+</script>
+</html>
