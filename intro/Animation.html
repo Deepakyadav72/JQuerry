@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+         <style>
+        #commentBox {
+            display: none;
+            margin-top: 10px;
+        }
+
+        textarea {
+            width: 300px;
+            height: 100px;
+        }
+    </style>
+    </style>
+</head>
+<body>
+     <button id="commentBtn">Add Comment</button>
+
+    <div id="commentBox">
+        <textarea placeholder="Write your comment here..."></textarea>
+        <br><br>
+        <button id="submitBtn">Submit</button>
+    </div>
+
+    <script>
+        $(function () {
+
+            $('#commentBtn').click(function () {
+                $('#commentBox').slideToggle(500);
+            });
+
+            $('#submitBtn').click(function () {
+                let comment = $('textarea').val();
+
+                if(comment.trim() !== '') {
+                    alert("Comment Submitted: " + comment);
+                } else {
+                    alert("Please write a comment.");
+                }
+            });
+
+        });
+    </script>
+    
+</body>
+</html>
