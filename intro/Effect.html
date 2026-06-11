@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <style>
+
+            *{
+                cursor: pointer;
+            }
+            #box{
+
+                height: 200px;
+            }
+        </style>
+</head>
+<body>
+    <div id="box">
+    <p style="border: 2px solid red;">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Laudantium, dolores fugit tempore velit officia eaque quasi iusto quam sint veniam iste earum voluptates laboriosam, culpa blanditiis eligendi nihil. Quidem, soluta?
+    Voluptatum blanditiis facere ea necessitatibus porro officia debitis mollitia reprehenderit, tempore, reiciendis voluptate iure dolorum provident omnis nostrum magnam culpa, accusantium labore corrupti atque deserunt aliquid voluptas! Modi, minima tempora?
+    Quas, culpa obcaecati. Eveniet id necessitatibus maxime soluta? Cumque, eveniet quibusdam error non dolore, illo corporis qui commodi, pariatur provident iure maiores sit quas nihil voluptas doloremque eaque impedit temporibus.
+    Veritatis ex ut eveniet, cum culpa libero temporibus eligendi! Quam, ipsum voluptatibus labore eos officia explicabo sit! Dolor repellendus, laudantium distinctio tempore necessitatibus ducimus doloribus, sequi nulla in, impedit ipsum?
+    Sequi repellendus, fugiat minima, deleniti qui perspiciatis nobis distinctio reprehenderit obcaecati cum est praesentium inventore nostrum quisquam. Voluptate voluptas, expedita magni quae odit reiciendis iure, eum assumenda quibusdam sit odio.
+    Aliquid hic modi, nulla mollitia assumenda fugit iusto sequi optio perferendis! Veniam, officiis inventore suscipit aliquid enim totam quisquam rerum eveniet ad maxime quaerat, distinctio illum sit ipsum blanditiis error.
+    Architecto ipsum, tempora delectus, assumenda dicta unde cumque distinctio voluptates fugit soluta maiores officiis excepturi repudiandae veritatis debitis ullam. Aliquid labore adipisci ipsum necessitatibus omnis officiis et voluptatibus, nobis dolorum.
+    Facilis porro itaque debitis sed atque cum, id officia ipsam quaerat earum pariatur nesciunt officiis placeat cupiditate a rem saepe distinctio quia aperiam repudiandae quidem corrupti! Minus perspiciatis eaque laboriosam.
+    Error facere explicabo obcaecati sit soluta fugiat, eveniet aut delectus molestias, repudiandae quos? Nisi quod reprehenderit voluptates odit fugiat repudiandae aliquid consequatur in illo? Veniam qui pariatur aperiam hic temporibus.
+    Culpa saepe distinctio laboriosam illo obcaecati impedit ipsa blanditiis quisquam commodi recusandae itaque vel, necessitatibus velit rerum explicabo odio et. Ipsum consequatur dolores dicta delectus, vel accusantium debitis quo voluptatibus?
+    </p>
+    </div>
+</body>
+<script>  
+    // fadeIn and fadeOut
+
+    /*
+    $(function () {
+        $('#box').mouseenter(function () {
+            $('p').fadeOut(1000);
+        });
+
+        $('#box').mouseleave(function () {
+            $('p').fadeIn(1000);
+        });
+    });
+    */
+
+    // fadeTo
+
+    /*
+    $(function () {
+        $('#box').mouseenter(function () {
+            $('p').fadeTo(1000, 0);
+        });
+
+        $('#box').mouseleave(function () {
+            $('p').fadeTo(1000, 1);
+        });
+    });
+    */
+
+    $(function () {
+
+        $('#box').mouseenter(function () {
+            $('p').slideUp(1000);
+        });
+
+        $('#box').mouseleave(function () {
+            $('p').slideDown(1000);
+        });
+
+         $('#box').click(function () {
+        $('p').slideToggle(1000);
+    });
+
+
+    });
+</script>
+</html>
+
+
+</script>
+</html>
