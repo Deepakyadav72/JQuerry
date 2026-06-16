@@ -10,7 +10,6 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     ></script>
-
     <style>
       #info > div {
         display: flex;
@@ -31,12 +30,10 @@
   </body>
   <script>
     const DB = JSON.parse(localStorage.getItem('todo')) || [];
-
     let currentContainer = null;
-
     $(function () {
       if (DB.length <= 0) {
-        $('#info').append(`<h1 class="alert">No Data available⛔</h1>`);
+        $('#info').append(`<h1 class="alert">No Data available🐍</h1>`);
       }
 
       DB.forEach((ele) => {
