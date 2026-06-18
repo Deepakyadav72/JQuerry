@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Application</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f4f4;
+            padding:30px;
+        }
+
+        .container{
+            width:800px;
+            margin:auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-bottom:10px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            padding:10px 20px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        .saveBtn{
+            background:green;
+            color:white;
+        }
+
+        .editBtn{
+            background:orange;
+            color:white;
+        }
+
+        .deleteBtn{
+            background:red;
+            color:white;
+        }
+
+        table{
+            width:100%;
+            margin-top:20px;
+            border-collapse:collapse;
+        }
+
+        table th,
+        table td{
+            border:1px solid #ddd;
+            padding:10px;
+            text-align:center;
+        }
+
+        table th{
+            background:#333;
+            color:white;
+        }
+
+        .error{
+            color:red;
+            margin-bottom:10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>CRUD Application</h1>
+
+    <div class="error"></div>
+
+    <form id="userForm">
+
+        <input type="hidden" id="editIndex">
+
+        <input type="text" id="name" placeholder="Enter Name">
+
+        <input type="email" id="email" placeholder="Enter Email">
+
+        <button type="submit" class="saveBtn">
+            Save Data
+        </button>
+
+    </form>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="tableBody">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+$(document).ready(function(){
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    displayData();
+
+    $("#userForm").submit(function(e){
+
+        e.preventDefault();
+
+        let name = $("#name").val().trim();
+        let email = $("#email").val().trim();
+        let editIndex = $("#editIndex").val();
+
+        $(".error").text("");
+
+        if(name === "" || email === ""){
+            $(".error").text("All fields are required!");
+            return;
+        }
+
+        let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+        if(!email.match(emailPattern)){
+            $(".error").text("Invalid Email!");
+            return;
+        }
+
+        if(editIndex === ""){
+
+            users.push({
+                name:name,
+                email:email
+            });
+
+        }else{
+
+            users[editIndex] = {
+                name:name,
+                email:email
+            };
+
+            $("#editIndex").val("");
+        }
+
+        localStorage.setItem("users", JSON.stringify(users));
+
+        $("#userForm")[0].reset();
+
+        displayData();
+    });
+
+    function displayData(){
+
+        let output = "";
+
+        $.each(users,function(index,user){
+
+            output += `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+
+                    <td>
+
+                        <button class="editBtn" data-id="${index}">
+                            Edit
+                        </button>
+
+                        <button class="deleteBtn" data-id="${index}">
+                            Delete
+                        </button>
+
+                    </td>
+
+                </tr>
+            `;
+        });
+
+        $("#tableBody").html(output);
+    }
+
+    $(document).on("click",".deleteBtn",function(){
+
+        let id = $(this).data("id");
+
+        if(confirm("Are you sure?")){
+
+            users.splice(id,1);
+
+            localStorage.setItem(
+                "users",
+                JSON.stringify(users)
+            );
+
+            displayData();
+        }
+    });
+
+    $(document).on("click",".editBtn",function(){
+
+        let id = $(this).data("id");
+
+        $("#name").val(users[id].name);
+
+        $("#email").val(users[id].email);
+
+        $("#editIndex").val(id);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

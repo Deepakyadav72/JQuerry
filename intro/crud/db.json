@@ -1,0 +1,10 @@
+{
+  "users": [
+    {
+      "name": "deepak",
+      "email": "deepakyadav723497@gmail.com",
+      "id": "PQZjdG5Oesw"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
